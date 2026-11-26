@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Simple Pendulum – Study of Time Period and Gravity</title>
+  <meta name="description" content="Realistic interactive 3D Simple Pendulum simulation and WebXR virtual physics laboratory." />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <!-- 3D WebGL / WebXR Viewport -->
+  <div id="canvas-container"></div>
+
+  <!-- UI Overlay for PC & Non-VR Interaction -->
+  <div id="ui-overlay">
+    <!-- Top Navigation Header -->
+    <header class="top-nav">
+      <div class="brand-section">
+        <div class="brand-icon">⚖️</div>
+        <div>
+          <h1 class="brand-title">Simple Pendulum</h1>
+          <div class="brand-subtitle">Study of Time Period & Gravity • WebXR Physics Laboratory</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Teleport Station Quicklinks -->
+        <button id="btn-station-bench" class="btn" title="View central bench with Apparatus & Precision Timer Watch">📍 Bench</button>
+        <button id="btn-station-leftkiosk" class="btn" title="View Left Floor Kiosk: Experiment Controls">🎛️ Controls Kiosk</button>
+        <button id="btn-station-rightkiosk" class="btn" title="View Right Floor Kiosk: Stopwatch & Telemetry">⏱️ Telemetry Kiosk</button>
+        <button id="btn-station-leftwall" class="btn" title="View Left Wall: Physics Insights & Report">🔬 Left Wall</button>
+        <button id="btn-station-rightwall" class="btn" title="View Right Wall: Guided Learning & Quiz">📚 Right Wall</button>
+        <button id="btn-station-graph" class="btn" title="View front educational wall graphs">📊 Graphs</button>
+        <button id="btn-station-overview" class="btn" title="View entire laboratory">🔍 Overview</button>
+
+        <!-- Audio controls -->
+        <button id="btn-audio-toggle" class="btn" title="Toggle Voice Narration">🔊 Voice</button>
+        <button id="btn-replay-narration" class="btn" title="Replay current stage explanation">🔄 Replay</button>
+
+        <!-- Fullscreen -->
+        <button id="btn-fullscreen" class="btn" title="Toggle Fullscreen">⛶</button>
+
+        <!-- VR Button Container -->
+        <div id="vr-button-container"></div>
+      </div>
+    </header>
+
+    <!-- Center Instructional Hint -->
+    <div class="center-hint" id="center-hint">
+      <span>💡</span>
+      <span><strong>WASD</strong> to Walk | <strong>Right-Click Drag</strong> to Look | <strong>Left-Click Drag</strong> Bob | Interactive Floor Kiosks &amp; Wall Displays</span>
+    </div>
+
+    <!-- Bottom Telemetry HUD Bar -->
+    <footer class="bottom-telemetry-hud">
+      <div class="telemetry-item">
+        <span class="telemetry-label">Elapsed Time</span>
+        <span class="telemetry-value" id="hud-elapsed">0.00 s</span>
+      </div>
+      <div class="telemetry-item">
+        <span class="telemetry-label">Oscillations</span>
+        <span class="telemetry-value" id="hud-oscillations">0 / 10</span>
+      </div>
+      <div class="telemetry-item">
+        <span class="telemetry-label">Time for 10</span>
+        <span class="telemetry-value" id="hud-time10">-- s</span>
+      </div>
+      <div class="telemetry-item">
+        <span class="telemetry-label">Experimental T</span>
+        <span class="telemetry-value" id="hud-texp">-- s</span>
+      </div>
+      <div class="telemetry-item">
+        <span class="telemetry-label">Theoretical T₀</span>
+        <span class="telemetry-value" id="hud-ttheo">2.006 s</span>
+      </div>
+      <div class="telemetry-item">
+        <span class="telemetry-label">Percentage Error</span>
+        <span class="telemetry-value" id="hud-error">-- %</span>
+      </div>
+      <div class="telemetry-item">
+        <span class="telemetry-label">Live Angle (θ)</span>
+        <span class="telemetry-value" id="hud-angle">15.0°</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Certificate Name Input Modal -->
+  <div class="modal-overlay" id="certificate-modal" style="display: none;">
+    <div class="modal-content">
+      <h3 class="modal-title">📜 Laboratory Completion Certificate</h3>
+      <p style="font-size: 13px; color: #CBD5E1; line-height: 1.5;">
+        Congratulations on completing your scientific investigation! Enter your name for your official certificate:
+      </p>
+      <input type="text" id="student-name-input" class="modal-input" placeholder="Enter Student Name" value="Physics Researcher" />
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button id="btn-cancel-certificate" class="btn">Cancel</button>
+        <button id="btn-download-certificate" class="btn btn-primary">Generate & Download</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Startup Diagnostic Toast -->
+  <div id="diagnostic-toast" style="display: none;">
+    <div style="font-weight: 700; color: var(--color-cyan); margin-bottom: 4px;">Laboratory Diagnostics</div>
+    <div id="diagnostic-text">Checking models and components...</div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
